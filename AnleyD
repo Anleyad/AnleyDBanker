@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anley Digital Banker | Home</title>
+    <style>
+        :root { --primary: #1e40af; --gold: #fbbf24; --dark: #0f172a; --light: #f1f5f9; --danger: #ef4444; --success: #22c55e; --whatsapp: #25d366; --telegram: #0088cc; --cbe: #3b0764; --telebirr: #00adef; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--light); margin: 0; padding-bottom: 50px; color: var(--dark); line-height: 1.6; }
+        
+        nav { background: var(--dark); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; color: white; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 1px; }
+        .nav-links button { background: transparent; border: 1px solid var(--gold); color: white; cursor: pointer; padding: 8px 16px; border-radius: 6px; margin-left: 10px; transition: 0.3s; }
+        .nav-links button:hover { background: var(--gold); color: var(--dark); }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 20px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 25px; }
+
+        /* Slot Visualizer */
+        .slot-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-top: 15px; background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .slot-box { height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 5px; font-size: 12px; transition: 0.2s; }
+        .slot-free { background: var(--success); color: white; cursor: pointer; }
+        .slot-taken { background: var(--danger); color: white; text-decoration: line-through; opacity: 0.6; cursor: not-allowed; }
+        .slot-free:hover { transform: scale(1.1); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+
+        /* Payment Info Cards */
+        .payment-info-box { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .pay-card { padding: 20px; border-radius: 12px; color: white; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .pay-card.cbe { background: linear-gradient(135deg, var(--cbe), #581c87); border-bottom: 5px solid var(--gold); }
+        .pay-card.tele { background: linear-gradient(135deg, var(--telebirr), #0369a1); border-bottom: 5px solid #fff; }
+        .pay-card h3 { margin: 0 0 5px 0; font-size: 1.2rem; text-transform: uppercase; }
+        .pay-card p { margin: 0; font-size: 1.3rem; font-weight: bold; letter-spacing: 1px; }
+        .pay-name { font-size: 0.9rem; opacity: 0.9; font-weight: normal !important; }
+
+        @media (max-width: 600px) { .payment-info-box { grid-template-columns: 1fr; } }
+
+        /* Hero */
+        .hero { text-align: center; padding: 40px 20px; background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=1000') center/cover; color: white; border-radius: 15px; margin-bottom: 30px; }
+        .hero h1 { color: var(--gold); font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { max-width: 700px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.9; }
+        .contact-bar { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .contact-link { text-decoration: none; padding: 10px 20px; border-radius: 8px; color: white; font-weight: bold; display: flex; align-items: center; transition: 0.3s; }
+        .contact-link.tg { background: var(--telegram); }
+        .contact-link.wa { background: var(--whatsapp); }
+        .contact-link:hover { transform: translateY(-3px); opacity: 0.9; }
+        
+        .section-title { border-left: 5px solid var(--primary); padding-left: 15px; margin-bottom: 20px; }
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin-top: 5px; font-size: 14px; }
+        .btn-main { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 20px; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { padding: 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 700; color: #64748b; }
+        
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+        .bg-win { background: #fef3c7; color: #92400e; }
+        .bg-part { background: #f1f5f9; color: #475569; }
+        .bg-valid { background: #dcfce7; color: #166534; }
+        .bg-pend { background: #fff7ed; color: #9a3412; }
+
+        .lottery-machine { background: radial-gradient(circle at center, #1e40af, #0f172a); color: white; padding: 50px; border-radius: 25px; text-align: center; border: 5px solid var(--gold); }
+        #luckyNum { font-size: 100px; font-weight: 900; color: var(--gold); margin: 10px 0; }
+        
+        .hidden { display: none !important; }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">ANLEY DIGITAL BANKER</div>
+    <div class="nav-links">
+        <button onclick="showSection('homeSection')">🏠 Home</button>
+        <button onclick="showSection('regSection')">📝 Register</button>
+        <button onclick="openAdminModal()">⚙️ Admin</button>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <!-- HOME SECTION -->
+    <section id="homeSection">
+        <div class="hero">
+            <h1>Welcome to Anley Digital Banker</h1>
+            <p>Transparent digital lottery community. Secure your slip, join the round, and watch the draw live.</p>
+            <div class="contact-bar">
+                <a href="https://t.me/anley32" target="_blank" class="contact-link tg">✈ Telegram: @anley32</a>
+                <a href="https://wa.me/251932863228" target="_blank" class="contact-link wa">💬 WhatsApp: +251932863228</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">📖 Full Registration History</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Full Name</th><th>Phone Number</th><th>Slot #</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="publicNotebook"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTER SECTION -->
+    <section id="regSection" class="hidden">
+        <h2 class="section-title">Step 1: Check Available Slips</h2>
+        <div class="card">
+            <p>Select a <b>Green</b> number to choose your slot:</p>
+            <div id="slotMap" class="slot-container"></div>
+        </div>
+
+        <h2 class="section-title">Step 2: Payment</h2>
+        <div class="payment-info-box">
+            <div class="pay-card cbe">
+                <h3>CBE Account</h3>
+                <p>1000270993528</p>
+                <div class="pay-name">Anley Siraw</div>
+            </div>
+            <div class="pay-card tele">
+                <h3>Telebirr</h3>
+                <p>0932863228</p>
+                <div class="pay-name">Anley Siraw</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Step 3: Registration Form</h2>
+            <form id="registrationForm">
+                <div class="grid-form">
+                    <div><label>Full Name</label><input type="text" id="name" required></div>
+                    <div><label>Phone Number</label><input type="text" id="phone" required></div>
+                    <div><label>Selected Slot #</label><input type="number" id="slot" readonly style="background:#e2e8f0; cursor:not-allowed;"></div>
+                    <div>
+                        <label>Payment Via</label>
+                        <select id="method"><option value="CBE">CBE</option><option value="Telebirr">Telebirr</option></select>
+                    </div>
+                </div>
+                <div style="margin-top:15px">
+                    <label>Transaction ID / Reference Number</label>
+                    <input type="text" id="refNo" required>
+                </div>
+                <button type="submit" class="btn-main">Complete Registration</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ADMIN SECTION -->
+    <section id="adminSection" class="hidden">
+        <div id="adminDrawTab">
+            <div class="lottery-machine card">
+                <div id="luckyNum">00</div>
+                <div id="winnerName" style="color: var(--gold); font-size: 20px; font-weight: bold; height: 30px;">Ready...</div>
+                <button onclick="startLottery()" id="spinBtn" class="btn-main" style="width: auto; padding: 12px 40px; border-radius: 30px; margin-top:20px;">SPIN MACHINE</button>
+            </div>
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                    <h2 style="margin:0">Active Candidates</h2>
+                    <button onclick="archiveRound()" style="background:var(--dark); color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-weight:bold;">Archive Round</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Slot</th><th>Name</th><th>Phone</th><th>Ref</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="adminTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal hidden">
+    <div class="card" style="width: 320px; text-align: center;">
+        <h3>Admin Access</h3>
+        <input type="password" id="adminPass" placeholder="Password">
+        <button class="btn-main" onclick="verifyAdmin()">Login</button>
+        <button onclick="closeModal()" style="background:none; border:none; margin-top:15px; cursor:pointer; color:#94a3b8;">Cancel</button>
+    </div>
+</div>
+
+<script>
+    let activeList = JSON.parse(localStorage.getItem('anley_active')) || [];
+    let notebook = JSON.parse(localStorage.getItem('anley_notebook')) || [];
+    let adminAuth = localStorage.getItem('anley_pass') || "admin123";
+    let currentWinnerIdx = null;
+
+    function showSection(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+        if(id === 'homeSection') renderHome();
+        if(id === 'regSection') renderSlotMap();
+        if(id === 'adminSection') renderAdmin();
+    }
+
+    function renderSlotMap() {
+        const map = document.getElementById('slotMap');
+        map.innerHTML = '';
+        const takenSlots = activeList.map(c => parseInt(c.slot));
+        
+        for(let i=1; i<=100; i++) {
+            const isTaken = takenSlots.includes(i);
+            const div = document.createElement('div');
+            div.className = `slot-box ${isTaken ? 'slot-taken' : 'slot-free'}`;
+            div.innerText = i;
+            if(!isTaken) {
+                div.onclick = () => {
+                    document.getElementById('slot').value = i;
+                    div.style.border = "3px solid var(--dark)";
+                    alert("You selected Slot #" + i);
+                };
+            }
+            map.appendChild(div);
+        }
+    }
+
+    function renderHome() {
+        const nBody = document.getElementById('publicNotebook');
+        nBody.innerHTML = notebook.slice().reverse().map(e => `
+            <tr>
+                <td>${e.date}</td>
+                <td><b>${e.name}</b></td>
+                <td>${e.phone}</td>
+                <td>#${e.slot}</td>
+                <td><span class="badge ${e.isWinner ? 'bg-win' : 'bg-part'}">${e.isWinner ? '🏆 WINNER' : 'Participant'}</span></td>
+            </tr>`).join('');
+    }
+
+    document.getElementById('registrationForm').onsubmit = function(e) {
+        e.preventDefault();
+        const slotVal = document.getElementById('slot').value;
+        if(!slotVal) return alert("Please select a slip number from the Green boxes above first!");
+        
+        activeList.push({ 
+            name: document.getElementById('name').value, 
+            phone: document.getElementById('phone').value, 
+            slot: slotVal, 
+            ref: document.getElementById('refNo').value, 
+            isValid: false, 
+            date: new Date().toLocaleDateString() 
+        });
+        save();
+        alert("Registration Submitted Successfully!");
+        this.reset();
+        showSection('homeSection');
+    };
+
+    function renderAdmin() {
+        const tbody = document.getElementById('adminTable');
+        tbody.innerHTML = activeList.sort((a,b)=>a.slot-b.slot).map((c, idx) => `
+            <tr>
+                <td>#${c.slot}</td>
+                <td><b>${c.name}</b></td>
+                <td>${c.phone}</td>
+                <td><code>${c.ref}</code></td>
+                <td><span class="badge ${c.isValid ? 'bg-valid' : 'bg-pend'}">${c.isValid ? 'VALID' : 'PENDING'}</span></td>
+                <td>
+                    <button style="background:var(--success); color:white; border:none; padding:5px 10px;" onclick="setValid(${idx}, true)">✔</button>
+                    <button style="background:var(--danger); color:white; border:none; padding:5px 10px;" onclick="deleteCand(${idx})">✘</button>
+                </td>
+            </tr>`).join('');
+    }
+
+    function setValid(idx, val) { activeList[idx].isValid = val; save(); renderAdmin(); }
+    function deleteCand(idx) { if(confirm("Delete?")) { activeList.splice(idx, 1); save(); renderAdmin(); } }
+
+    function startLottery() {
+        const valids = activeList.filter(c => c.isValid);
+        if(!valids.length) return alert("No valid candidates!");
+        const btn = document.getElementById('spinBtn');
+        btn.disabled = true;
+        let count = 0;
+        const spin = setInterval(() => {
+            document.getElementById('luckyNum').innerText = Math.floor(Math.random() * 100) + 1;
+            if(++count > 30) {
+                clearInterval(spin);
+                const winner = valids[Math.floor(Math.random() * valids.length)];
+                currentWinnerIdx = activeList.findIndex(c => c.slot === winner.slot);
+                document.getElementById('luckyNum').innerText = winner.slot;
+                document.getElementById('winnerName').innerText = "🏆 WINNER: " + winner.name;
+                btn.disabled = false;
+            }
+        }, 50);
+    }
+
+    function archiveRound() {
+        if(!activeList.length) return;
+        activeList.forEach((c, i) => notebook.push({ ...c, isWinner: (i === currentWinnerIdx) }));
+        activeList = []; currentWinnerIdx = null; save(); showSection('homeSection');
+    }
+
+    function save() {
+        localStorage.setItem('anley_active', JSON.stringify(activeList));
+        localStorage.setItem('anley_notebook', JSON.stringify(notebook));
+    }
+
+    function openAdminModal() { document.getElementById('loginModal').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('loginModal').classList.add('hidden'); }
+    function verifyAdmin() {
+        if(document.getElementById('adminPass').value === adminAuth) {
+            closeModal(); document.getElementById('adminPass').value = ""; showSection('adminSection');
+        } else { alert("Wrong Password"); }
+    }
+
+    renderHome();
+</script>
+</body>
+</html>
